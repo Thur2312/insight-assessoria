@@ -1,5 +1,4 @@
 import Image from "next/image";
-import ParticleField from "./ParticleField";
 
 type Founder = {
   name: string;
@@ -10,14 +9,13 @@ type Founder = {
   offsetTop?: boolean;
 };
 
-// TODO: substituir por nomes, cargos, bios e fotos reais dos sócios
+// TODO: sócia ainda sem nome/cargo/bio/foto confirmados
 const FOUNDERS: Founder[] = [
   {
-    name: "Nome do Sócio",
-    role: "CEO & Estrategista Chefe",
-    bio: "Especialista em modelagem financeira complexa e arquitetura de negócios digitais escaláveis.",
-    image:
-      "",
+    name: "Samuel",
+    role: "CEO",
+    bio: "Ex-militar, traz disciplina de comando e visão estratégica para a gestão de operações de marketplace em escala.",
+    image: "/samuel.jpg",
     delay: "0.2s",
   },
   {
@@ -33,18 +31,15 @@ const FOUNDERS: Founder[] = [
 
 export default function Leadership() {
   return (
-    <section
-      id="lideranca"
-      className="sticky-section bg-surface-variant z-30 relative overflow-hidden"
-    >
-      <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-white/40 to-transparent pointer-events-none" />
-      <div className="absolute -left-40 top-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[80px]" />
-      <ParticleField tone="light" />
+    <section id="lideranca" className="relative z-20 px-4 md:px-8 py-6 md:py-10">
+      <div className="max-w-container mx-auto rounded-[2.5rem] md:rounded-[3rem] overflow-hidden relative bg-[#070319]/45 backdrop-blur-md border border-white/10 shadow-2xl shadow-black/30">
+        <div className="absolute -left-40 top-1/4 w-96 h-96 bg-accent/10 rounded-full blur-[80px] animate-glow-pulse" />
+        <div className="absolute -right-32 -bottom-24 w-[420px] h-[420px] bg-secondary/12 rounded-full blur-[100px]" />
 
-      <div className="max-w-container mx-auto px-8 md:px-16 w-full relative z-10">
+        <div className="px-8 md:px-16 py-20 md:py-28 relative z-10">
         <div className="grid md:grid-cols-12 gap-16 lg:gap-24 items-center">
           <div className="md:col-span-5 reveal-on-scroll">
-            <h2 className="font-heading text-4xl md:text-5xl lg:text-[56px] font-bold text-primary mb-8 leading-tight tracking-tight">
+            <h2 className="font-heading text-4xl md:text-5xl lg:text-[56px] font-bold text-white mb-8 leading-tight tracking-tight">
               Os Arquitetos
               <br />
               <span className="text-gradient">do Crescimento.</span>
@@ -52,16 +47,16 @@ export default function Leadership() {
             <div className="divider-delicate" />
             <div className="relative pl-8 mb-10">
               <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-secondary to-transparent rounded-full" />
-              <span className="material-symbols-outlined text-primary/20 absolute -left-2 -top-4 text-4xl font-serif">
+              <span className="material-symbols-outlined text-white/20 absolute -left-2 -top-4 text-4xl font-serif">
                 format_quote
               </span>
-              <p className="text-lg text-on-surface-variant leading-relaxed italic font-light relative z-10">
+              <p className="text-lg text-white/70 leading-relaxed italic font-light relative z-10">
                 &ldquo;No complexo ecossistema dos marketplaces globais,
                 intuição não é suficiente. Você precisa de precisão
                 matemática e visão estratégica.&rdquo;
               </p>
             </div>
-            <p className="text-on-surface-variant leading-relaxed font-light text-[15px]">
+            <p className="text-white/70 leading-relaxed font-light text-[15px]">
               Não apenas aconselhamos; engenheiramos ecossistemas. Integrando
               análises avançadas com profunda expertise de mercado, nossa
               liderança construiu um portfólio projetado para resolver cada
@@ -107,19 +102,20 @@ export default function Leadership() {
                     </div>
                   </div>
                 </div>
-                <h4 className="font-heading text-2xl font-bold text-primary mb-1">
+                <h4 className="font-heading text-2xl font-bold text-white mb-1">
                   {founder.name}
                 </h4>
                 <p className="text-[11px] font-semibold text-secondary uppercase tracking-[0.2em] mb-4">
                   {founder.role}
                 </p>
-                <div className="w-8 h-[1px] bg-outline/40 mx-auto mb-4" />
-                <p className="text-sm text-on-surface-variant px-4 font-light leading-relaxed">
+                <div className="w-8 h-[1px] bg-white/30 mx-auto mb-4" />
+                <p className="text-sm text-white/60 px-4 font-light leading-relaxed">
                   {founder.bio}
                 </p>
               </div>
             ))}
           </div>
+        </div>
         </div>
       </div>
     </section>

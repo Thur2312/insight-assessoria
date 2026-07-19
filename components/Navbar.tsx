@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { whatsappLink } from "@/lib/contact";
 import { handleAnchorNav } from "@/lib/lenis";
 
 const NAV_LINKS = [
   { href: "#metodologia", label: "Metodologia" },
-  { href: "#ecossistema", label: "Ecossistema" },
   { href: "#lideranca", label: "Liderança" },
-  { href: "#impacto", label: "Impacto" },
+  { href: "#ecossistema", label: "Ecossistema" },
 ];
 
 const CONTACT_WHATSAPP_LINK = whatsappLink(
@@ -37,49 +37,55 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed w-full z-50 transition-all duration-500 px-8 md:px-16 ${
-        scrolled ? "py-4" : "py-6"
+      className={`fixed top-0 w-full z-50 transition-all duration-500 px-6 md:px-16 ${
+        scrolled
+          ? "py-3 bg-[#070319]/70 backdrop-blur-md border-b border-white/5"
+          : "py-6 bg-transparent"
       }`}
     >
-      <div
-        className={`max-w-container mx-auto glass rounded-full px-8 py-4 flex justify-between items-center border border-white/40 transition-shadow duration-500 ${
-          scrolled ? "shadow-sm" : "shadow-[0_4px_30px_rgba(0,0,0,0.03)]"
-        }`}
-      >
+      <div className="max-w-container mx-auto flex justify-between items-center animate-hero-fade-down">
         <a
           href="#"
           onClick={(e) => handleAnchorNav(e, "#")}
-          className="font-heading font-bold text-xl tracking-tight text-primary flex items-center gap-2"
+          className="font-heading font-bold text-xl tracking-tight text-white flex items-center gap-3"
         >
-          <div className="w-2 h-2 rounded-full bg-secondary" />
+          <Image
+            src="/logo-icon.png"
+            alt=""
+            width={48}
+            height={48}
+            priority
+            className="w-12 h-12 drop-shadow-[0_2px_6px_rgba(0,0,0,0.4)]"
+          />
           Insight Assessoria
         </a>
 
-        <div className="hidden md:flex space-x-12">
+        <div className="hidden md:flex space-x-10">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={(e) => handleAnchorNav(e, link.href)}
-              className="text-[13px] font-medium text-on-surface-variant hover:text-primary transition-colors uppercase tracking-[0.1em] relative group"
+              className="link-underline text-[13px] font-medium text-white/75 hover:text-white transition-colors uppercase tracking-[0.1em]"
             >
               {link.label}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-secondary transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
         </div>
 
-        <a
-          href={CONTACT_WHATSAPP_LINK}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hidden md:inline-flex btn-elegant text-white px-7 py-3 rounded-full font-heading font-semibold text-sm shadow-md"
-        >
-          Fale com um Especialista
-        </a>
+        <div className="hidden md:block btn-border-wrap">
+          <a
+            href={CONTACT_WHATSAPP_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-fill-left relative inline-flex text-white px-7 py-3 rounded-full font-heading font-semibold text-sm"
+          >
+            Fale com um Especialista
+          </a>
+        </div>
 
         <button
-          className="md:hidden text-primary"
+          className="md:hidden text-white"
           aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
@@ -93,7 +99,7 @@ export default function Navbar() {
 
       <div
         id="mobile-menu"
-        className={`md:hidden max-w-container mx-auto mt-3 glass rounded-3xl border border-white/40 overflow-hidden transition-all duration-300 ${
+        className={`md:hidden max-w-container mx-auto mt-3 bg-[#070319]/90 backdrop-blur-md rounded-3xl border border-white/10 overflow-hidden transition-all duration-300 ${
           menuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0 pointer-events-none"
         }`}
       >
@@ -106,7 +112,7 @@ export default function Navbar() {
                 setMenuOpen(false);
                 handleAnchorNav(e, link.href);
               }}
-              className="py-3 text-sm font-medium text-on-surface-variant hover:text-primary transition-colors uppercase tracking-widest border-b border-outline/10 last:border-none"
+              className="py-3 text-sm font-medium text-white/70 hover:text-white transition-colors uppercase tracking-widest border-b border-white/10 last:border-none"
             >
               {link.label}
             </a>
@@ -115,8 +121,8 @@ export default function Navbar() {
             href={CONTACT_WHATSAPP_LINK}
             target="_blank"
             rel="noopener noreferrer"
+            className="btn-fill-left relative text-white px-7 py-3.5 rounded-full font-heading font-semibold text-sm text-center mt-4"
             onClick={() => setMenuOpen(false)}
-            className="btn-elegant text-white px-7 py-3.5 rounded-full font-heading font-semibold text-sm shadow-md text-center mt-4"
           >
             Fale com um Especialista
           </a>

@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { Inter, Montserrat } from "next/font/google";
+import { Inter, Urbanist } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
   display: "swap",
 });
 
-const montserrat = Montserrat({
+const urbanist = Urbanist({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-montserrat",
+  weight: ["600", "700"],
+  variable: "--font-urbanist",
   display: "swap",
 });
 
@@ -48,7 +48,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${inter.variable} ${montserrat.variable}`}
+      className={`${inter.variable} ${urbanist.variable}`}
       suppressHydrationWarning
     >
       <head>

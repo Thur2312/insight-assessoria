@@ -8,3 +8,5 @@ export function whatsappLink(message: string) {
 export function mailtoLink(subject: string) {
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
 }
+
+
