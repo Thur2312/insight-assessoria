@@ -4,15 +4,10 @@ import { mailtoLink, whatsappLink } from "@/lib/contact";
 const STRATEGIC_SESSION_LINK = whatsappLink(
   "Olá! Gostaria de solicitar uma sessão estratégica com a Insight Assessoria."
 );
-const CASE_STUDIES_LINK = mailtoLink(
-  "Interesse em casos de sucesso — Insight Assessoria"
-);
 
-// TODO: "Privacidade" e "Termos" seguem sem destino até existirem páginas
-// legais reais — não devem apontar para lugar nenhum até lá.
 const FOOTER_LINKS = [
-  { label: "Privacidade", href: "#" },
-  { label: "Termos", href: "#" },
+  { label: "Privacidade", href: "/privacidade" },
+  { label: "Termos", href: "/termos" },
   { label: "Contato", href: mailtoLink("Contato — Insight Assessoria") },
 ];
 
@@ -55,23 +50,26 @@ export default function CTAFooter() {
               </span>
             </a>
             <a
-              href={CASE_STUDIES_LINK}
+              href="#lideranca"
               className="bg-white text-primary border border-outline/30 px-10 py-5 rounded-full font-heading font-semibold text-sm tracking-wide hover:bg-surface-variant hover:border-primary/30 transition-all duration-300 shadow-sm inline-flex items-center justify-center"
             >
-              Explorar Casos de Sucesso
+              Conheça os Fundadores
             </a>
           </div>
         </div>
       </div>
 
-      <footer className="mt-6 md:mt-10 bg-primary/70 backdrop-blur-md text-white/50 text-xs">
+      <footer className="relative max-w-container mx-auto my-6 md:my-10 overflow-hidden rounded-[2.5rem] md:rounded-[3rem] bg-[#070319]/45 backdrop-blur-md border border-white/10 shadow-2xl shadow-black/30 text-white/50 text-xs">
+        <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:32px_32px]" />
+        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[420px] h-[420px] rounded-full bg-secondary/12 blur-[100px]" />
+        <div className="absolute -bottom-24 -right-16 w-72 h-72 rounded-full bg-gold/[0.06] blur-[90px]" />
         <div
           aria-hidden="true"
-          className="h-px w-full bg-linear-to-r from-transparent via-gold/30 to-transparent"
+          className="relative h-px w-full bg-linear-to-r from-transparent via-gold/30 to-transparent"
         />
-        <div className="px-8 md:px-16 pt-20 pb-12">
-          <div className="max-w-container mx-auto flex flex-col items-center gap-8 md:grid md:grid-cols-3 md:items-center">
-            <div className="font-heading text-xl font-bold text-white tracking-tight flex items-center gap-3 md:justify-self-start">
+        <div className="relative px-8 md:px-16 pt-20 pb-12">
+          <div className="max-w-container mx-auto flex flex-col items-center text-center gap-8">
+            <div className="font-heading text-xl font-bold text-white tracking-tight flex items-center gap-3">
               <Image
                 src="/logo-icon.png"
                 alt=""
@@ -81,11 +79,11 @@ export default function CTAFooter() {
               />
               Insight Assessoria
             </div>
-            <p className="text-center font-light leading-relaxed text-white/40 md:justify-self-center">
+            <p className="font-light leading-relaxed text-white/40">
               © {new Date().getFullYear()} Insight Assessoria. Inteligência de
               Alta Performance para Marketplaces Globais.
             </p>
-            <div className="flex gap-10 font-medium tracking-[0.2em] md:justify-self-end">
+            <div className="flex gap-10 font-medium tracking-[0.2em]">
               {FOOTER_LINKS.map(({ label, href }) => (
                 <a
                   key={label}

@@ -6,9 +6,8 @@ type Service = {
   eyebrow: string;
   description: string;
   delay: string;
-  // Enquanto só o Seller Finance tem foto, ele usa o layout com imagem de
-  // fundo; os outros dois continuam no cartão de ícone até as fotos
-  // chegarem — basta preencher `image` neles depois pra migrar sozinho.
+  // Sem `image`, o card mostra um placeholder no lugar da foto — basta
+  // preencher aqui quando a foto/mockup real chegar.
   image?: string;
 };
 
@@ -69,12 +68,12 @@ export default function Ecosystem() {
                   <div className="hidden md:block absolute top-18 -left-8 lg:-left-12 w-8 lg:w-12 h-0.5 bg-gradient-to-r from-gold/10 via-gold to-gold" />
                 )}
 
-                {service.image ? (
-                  <div className="transition-transform duration-500 hover:-translate-y-2 group">
-                    <div
-                      className="relative rounded-2xl overflow-hidden bg-[#070319] shadow-[0_25px_60px_-20px_rgba(0,0,0,0.55)] ring-1 ring-white/10"
-                      style={{ aspectRatio: "755 / 535" }}
-                    >
+                <div className="transition-transform duration-500 hover:-translate-y-2 group">
+                  <div
+                    className="shine-hover relative rounded-2xl overflow-hidden bg-[#070319] shadow-[0_25px_60px_-20px_rgba(0,0,0,0.55)] ring-1 ring-white/10"
+                    style={{ aspectRatio: "755 / 535" }}
+                  >
+                    {service.image ? (
                       <Image
                         src={service.image}
                         alt={`Painel do produto ${service.title}`}
@@ -82,36 +81,24 @@ export default function Ecosystem() {
                         sizes="(min-width: 768px) 33vw, 100vw"
                         className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.05]"
                       />
-                      <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/60 to-transparent" />
-                      <span className="absolute top-4 left-4 text-[11px] font-medium text-white bg-black/30 backdrop-blur-sm border border-white/20 rounded-full px-3 py-1">
-                        {service.eyebrow}
-                      </span>
-                    </div>
-                    <h3 className="font-heading text-2xl font-bold text-white mt-6 mb-2">
-                      {service.title}
-                    </h3>
-                    <p className="text-white/60 leading-relaxed text-sm font-light">
-                      {service.description}
-                    </p>
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-white/[0.07] to-white/[0.02]">
+                        <span className="material-symbols-outlined text-white/20 text-6xl font-light">
+                          {service.icon}
+                        </span>
+                      </div>
+                    )}
                   </div>
-                ) : (
-                  <div className="relative glass p-10 rounded-[2rem] interactive-card group bg-white/40 shadow-[0_20px_45px_-18px_rgba(0,0,0,0.5)]">
-                    <div className="w-16 h-16 rounded-2xl bg-surface-variant text-primary border border-outline/10 flex items-center justify-center mb-8 interactive-icon-wrapper">
-                      <span className="material-symbols-outlined text-3xl font-light">
-                        {service.icon}
-                      </span>
-                    </div>
-                    <h3 className="font-heading text-2xl font-bold text-primary mb-3">
-                      {service.title}
-                    </h3>
-                    <p className="text-[11px] font-bold text-secondary uppercase tracking-[0.15em] mb-5 flex items-center gap-2">
-                      <span className="w-4 h-[1px] bg-secondary" /> {service.eyebrow}
-                    </p>
-                    <p className="text-on-surface-variant leading-relaxed text-sm font-light">
-                      {service.description}
-                    </p>
-                  </div>
-                )}
+                  <h3 className="font-heading text-2xl font-bold text-white mt-6 mb-2">
+                    {service.title}
+                  </h3>
+                  <p className="text-[11px] font-bold text-secondary uppercase tracking-[0.15em] mb-3 flex items-center gap-2">
+                    <span className="w-4 h-[1px] bg-secondary" /> {service.eyebrow}
+                  </p>
+                  <p className="text-white/60 leading-relaxed text-sm font-light">
+                    {service.description}
+                  </p>
+                </div>
               </div>
             ))}
           </div>

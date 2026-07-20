@@ -59,10 +59,10 @@ export default function Hero() {
           >
             <div className="btn-border-wrap">
               <a
-                href="#metodologia"
+                href="#ecossistema"
                 className="btn-fill-left relative inline-flex text-white px-8 py-4.5 rounded-full font-heading font-semibold text-center items-center justify-center gap-2"
               >
-                Descubra a Metodologia
+                Ver Produtos no Ar
                 <span className="material-symbols-outlined text-sm">
                   arrow_forward
                 </span>

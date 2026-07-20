@@ -6,7 +6,6 @@ import { whatsappLink } from "@/lib/contact";
 import { handleAnchorNav } from "@/lib/lenis";
 
 const NAV_LINKS = [
-  { href: "#metodologia", label: "Metodologia" },
   { href: "#lideranca", label: "Liderança" },
   { href: "#ecossistema", label: "Ecossistema" },
 ];
