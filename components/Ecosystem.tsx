@@ -19,6 +19,7 @@ const SERVICES: Service[] = [
     description:
       "O motor central. Gestão operacional de ponta a ponta, otimização logística e estratégias de execução diária para contas de marketplace de alto nível.",
     delay: "0.1s",
+    image: "/ecosystem/insight-seller.jpeg",
   },
   {
     icon: "psychology",
@@ -79,7 +80,7 @@ export default function Ecosystem() {
                         alt={`Painel do produto ${service.title}`}
                         fill
                         sizes="(min-width: 768px) 33vw, 100vw"
-                        className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+                        className="object-cover object-center scale-[1.18] transition-transform duration-500 ease-out group-hover:scale-[1.28]"
                       />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-white/[0.07] to-white/[0.02]">

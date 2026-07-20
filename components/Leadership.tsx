@@ -5,25 +5,26 @@ type Founder = {
   role: string;
   bio: string;
   image: string;
+  instagram: string;
   delay: string;
   offsetTop?: boolean;
 };
 
-// TODO: sócia ainda sem nome/cargo/bio/foto confirmados
 const FOUNDERS: Founder[] = [
   {
-    name: "Samuel",
+    name: "Samuel Souza",
     role: "CEO",
     bio: "Ex-militar, traz disciplina de comando e visão estratégica para a gestão de operações de marketplace em escala.",
     image: "/samuel.jpg",
+    instagram: "https://www.instagram.com/eusousamuelsouza_/",
     delay: "0.2s",
   },
   {
-    name: "Nome da Sócia",
-    role: "COO & Head de Inovação",
-    bio: "Lidera a integração de inteligência artificial e otimização operacional nos processos de marketplace.",
-    image:
-      "",
+    name: "Lavínia Fakih",
+    role: "COO",
+    bio: "Une sensibilidade de mercado e mentoria estratégica para transformar marcas de moda em operações de e-commerce de alta performance.",
+    image: "/lavinia.jpg",
+    instagram: "https://www.instagram.com/laviniafakih/",
     delay: "0.4s",
     offsetTop: true,
   },
@@ -73,7 +74,13 @@ export default function Leadership() {
                 }`}
                 style={{ transitionDelay: founder.delay }}
               >
-                <div className="relative w-56 h-56 mx-auto mb-8 cursor-pointer">
+                <a
+                  href={founder.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Instagram de ${founder.name}`}
+                  className="relative w-56 h-56 mx-auto mb-8 cursor-pointer block"
+                >
                   <div className="absolute inset-0 bg-secondary/20 rounded-full blur-xl group-hover:bg-gold/40 transition-all duration-500" />
                   <div className="absolute inset-0 bg-gradient-to-br from-primary to-secondary hex-mask opacity-10 group-hover:opacity-20 transition-opacity duration-500 scale-110" />
                   <div className="absolute inset-1 bg-white hex-mask p-1 z-10 transition-shadow duration-500 group-hover:shadow-[inset_0_0_0_3px_rgba(212,175,55,0.85)]">
@@ -101,7 +108,32 @@ export default function Leadership() {
                       )}
                     </div>
                   </div>
-                </div>
+                  <div className="absolute bottom-1 right-1 z-20 w-10 h-10 rounded-full bg-gold flex items-center justify-center scale-0 group-hover:scale-100 transition-transform duration-300 ease-out shadow-lg shadow-black/40">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      className="w-5 h-5 text-primary"
+                    >
+                      <rect
+                        x="2.5"
+                        y="2.5"
+                        width="19"
+                        height="19"
+                        rx="5"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                      />
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="4.5"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                      />
+                      <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+                    </svg>
+                  </div>
+                </a>
                 <h4 className="font-heading text-2xl font-bold text-white mb-1">
                   {founder.name}
                 </h4>
