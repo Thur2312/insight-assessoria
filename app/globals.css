@@ -333,6 +333,10 @@ body {
   0% { opacity: 0; transform: scale(0.3) rotate(-180deg); filter: blur(6px); }
   100% { opacity: 1; transform: scale(1) rotate(0deg); filter: blur(0); }
 }
+@keyframes chartRise {
+  0% { clip-path: inset(100% 0 0 0); opacity: 0.5; }
+  100% { clip-path: inset(0 0 0 0); opacity: 1; }
+}
 
 .animate-hero-fade-down {
   animation: heroFadeDown 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -346,16 +350,29 @@ body {
 .animate-fly-in {
   animation: flyIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+.animate-chart-rise {
+  animation: chartRise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 0.45s;
+}
+
+/* Some para o número final SSR/no-JS sempre mostrarem — só oculta
+   enquanto o JS ainda não decidiu reiniciar a contagem do zero, evitando
+   o "flash" do valor final antes da animação. Ver components/CountUp.tsx. */
+.js .count-up-pending {
+  visibility: hidden;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-fade-down,
   .animate-hero-fade-up,
   .animate-hero-scale-in,
-  .animate-fly-in {
+  .animate-fly-in,
+  .animate-chart-rise {
     animation: none;
     opacity: 1;
     transform: none;
     filter: none;
+    clip-path: none;
   }
 }
 

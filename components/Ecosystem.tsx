@@ -28,6 +28,7 @@ const SERVICES: Service[] = [
     description:
       "Coaching de alto nível e planejamento arquitetônico para executivos C-level navegando em complexas transformações digitais.",
     delay: "0.2s",
+    image: "/ecosystem/mentoria.png",
   },
   {
     icon: "account_balance",

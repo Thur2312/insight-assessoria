@@ -47,12 +47,12 @@ export default function HeroDashboard() {
           GMV transacionado
         </p>
         <p className="font-heading text-4xl md:text-[44px] font-bold text-white tracking-tight tabular-nums mb-6">
-          <CountUp value="R$ 1,25 M+" />
+          <CountUp value="R$ 1,25 M+" startOnMount delay={350} />
         </p>
 
         <svg
           viewBox="0 0 360 84"
-          className="w-full h-20 mb-8"
+          className="w-full h-20 mb-8 animate-chart-rise"
           preserveAspectRatio="none"
         >
           <defs>
@@ -82,7 +82,7 @@ export default function HeroDashboard() {
                 {stat.icon}
               </span>
               <p className="font-heading text-xl md:text-2xl font-bold text-white tracking-tight tabular-nums mb-1">
-                <CountUp value={stat.value} />
+                <CountUp value={stat.value} startOnMount delay={550} />
               </p>
               <p className="text-[10px] text-white/50 uppercase tracking-[0.1em] leading-tight">
                 {stat.label}
@@ -90,7 +90,7 @@ export default function HeroDashboard() {
             </div>
           ))}
         </div>
-      </div>
+      </div>  
     </div>
   );
 }
