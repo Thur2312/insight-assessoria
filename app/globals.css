@@ -1,0 +1,507 @@
+@import "tailwindcss";
+
+/* ===== Tema (equivalente ao tailwind.config do arquivo original) ===== */
+@theme {
+  --color-primary: #0f2b5b;
+  --color-secondary: #185bbb;
+  --color-accent: #3D8BFF;
+  --color-surface: #ffffff;
+  --color-surface-variant: #f4f6f8;
+  --color-on-surface: #1a1b1f;
+  --color-on-surface-variant: #44474f;
+  --color-outline: #c4c6d0;
+  --color-gold: #D4AF37;
+
+  --font-sans: var(--font-inter), sans-serif;
+  --font-heading: var(--font-urbanist), sans-serif;
+
+  --spacing-section: 140px;
+
+  --shadow-elegant: 0 10px 40px -10px rgba(15, 43, 91, 0.08);
+  --shadow-elegant-hover: 0 20px 50px -10px rgba(15, 43, 91, 0.15);
+  --shadow-glow: 0 0 30px rgba(61, 139, 255, 0.15);
+}
+
+/* Utilitário customizado — Tailwind v4 usa @utility em vez de extend.spacing pra isso */
+@utility max-w-container {
+  max-width: 1280px;
+}
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+.animate-fade-in-up { animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-glow-pulse { animation: glowPulse 4s ease-in-out infinite; }
+
+/* ===== Estilos globais migrados do <style> original ===== */
+body {
+  background-color: #060a16;
+  /* A foto de fundo original vem num gradiente roxo — a marca é azul, então
+     a camada de cor por cima é fundida em "color" blend mode: ela substitui
+     matiz/saturação da foto mantendo o brilho original, recolorindo o roxo
+     pra azul sem perder a profundidade/textura da imagem. */
+  background-image:
+    linear-gradient(160deg, rgba(15, 60, 130, 0.75) 0%, rgba(6, 12, 30, 0.85) 100%),
+    url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260624_111401_56af5012-2263-45d3-849a-8688084d7c2a.png&w=1280&q=85");
+  background-blend-mode: color;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #1a1b1f;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.dark-glass {
+  background: rgba(15, 43, 91, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(135deg, #ffffff 0%, #8fc3ff 50%, #3D8BFF 100%);
+}
+
+.bg-gradient-elegant {
+  background: linear-gradient(135deg, rgba(7, 3, 25, 0.3) 0%, rgba(7, 3, 25, 0.5) 100%);
+}
+
+.sticky-section {
+  position: relative;
+  padding-top: 96px;
+  padding-bottom: 96px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Visível por padrão: sem JS (ou antes da hidratação), o conteúdo nunca
+   fica preso em opacity:0. A animação de entrada só é ativada pela classe
+   `.js`, injetada por um script síncrono no <head> — ver app/layout.tsx. */
+.reveal-on-scroll {
+  opacity: 1;
+  transform: none;
+}
+
+.js .reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1),
+              transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.js .reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.interactive-card {
+  transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.interactive-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+  transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  transition: all 1s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.interactive-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  /* Sombra escura de verdade — a antiga (navy 12%) foi afinada pra fundo
+     claro e sumia completamente sobre os painéis escuros. */
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.55);
+  border-color: rgba(61, 139, 255, 0.3);
+}
+
+.interactive-card:hover::before {
+  transform: translateX(100%) translateY(100%) rotate(45deg);
+}
+
+.interactive-icon-wrapper {
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.interactive-card:hover .interactive-icon-wrapper {
+  transform: scale(1.15) translateY(-5px);
+  background-color: #0f2b5b;
+  color: white;
+  box-shadow: 0 10px 20px rgba(15, 43, 91, 0.2);
+}
+
+.btn-elegant {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.6s ease;
+  z-index: 1;
+}
+
+.btn-elegant::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: #185bbb;
+  z-index: -2;
+}
+
+.btn-elegant::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0%; height: 100%;
+  background-color: #3D8BFF;
+  transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: -1;
+}
+
+.btn-elegant:hover::before {
+  width: 100%;
+}
+
+.hex-mask {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  transition: all 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.founder-card:hover .hex-mask {
+  transform: scale(1.05);
+  filter: drop-shadow(0 10px 20px rgba(15, 43, 91, 0.2));
+}
+
+.divider-delicate {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  margin: 3rem 0;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #060a16; }
+::-webkit-scrollbar-thumb { background: rgba(61, 139, 255, 0.35); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(61, 139, 255, 0.6); }
+
+.bg-parallax {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.shine-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-hover::before {
+  content: '';
+  position: absolute;
+  /* Bem mais alta que o card (320% vs 100%) e já nasce deslocada bem acima
+     dele (top: -130%) — assim, em qualquer instante do deslocamento
+     horizontal, o feixe já cobre do topo ao fundo do card. Sem isso, a
+     "ponta" do gradiente (onde ele funde pro transparente) aparece dentro
+     do card em vez de ficar sempre escondida além da borda. */
+  top: -130%;
+  left: -30%;
+  width: 30%;
+  height: 340%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    transparent 38%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 62%,
+    transparent 100%
+  );
+  transform: rotate(18deg) translateX(-320%);
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.shine-hover:hover::before {
+  transform: rotate(18deg) translateX(420%);
+}
+
+/* ===== Hero v2: header/typewriter/circles/ticker ===== */
+
+@property --border-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes border-rotate {
+  to { --border-angle: 360deg; }
+}
+
+/* Wrap any pill button in this to get a rotating conic-gradient ring —
+   ::before paints the gradient, then a mask cuts out everything but a
+   3px rim so only the border itself is visible. */
+.btn-border-wrap {
+  position: relative;
+  display: inline-block;
+  border-radius: 999px;
+}
+
+.btn-border-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  padding: 3px;
+  background: conic-gradient(
+    from var(--border-angle),
+    var(--color-accent),
+    #070319,
+    var(--color-gold),
+    #070319,
+    var(--color-accent)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: border-rotate 3s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 3px;
+  margin-left: 2px;
+  background: var(--color-accent);
+  animation: blink-cursor 0.9s step-end infinite;
+}
+
+@keyframes heroFadeDown {
+  0% { opacity: 0; transform: translateY(-20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroFadeUp {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroScaleIn {
+  0% { opacity: 0; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes flyIn {
+  0% { opacity: 0; transform: scale(0.3) rotate(-180deg); filter: blur(6px); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); filter: blur(0); }
+}
+@keyframes chartRise {
+  0% { clip-path: inset(100% 0 0 0); opacity: 0.5; }
+  100% { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+
+.animate-hero-fade-down {
+  animation: heroFadeDown 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-hero-fade-up {
+  animation: heroFadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-hero-scale-in {
+  animation: heroScaleIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-fly-in {
+  animation: flyIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-chart-rise {
+  animation: chartRise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 0.45s;
+}
+
+/* Some para o número final SSR/no-JS sempre mostrarem — só oculta
+   enquanto o JS ainda não decidiu reiniciar a contagem do zero, evitando
+   o "flash" do valor final antes da animação. Ver components/CountUp.tsx. */
+.js .count-up-pending {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-fade-down,
+  .animate-hero-fade-up,
+  .animate-hero-scale-in,
+  .animate-fly-in,
+  .animate-chart-rise {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: none;
+  }
+}
+
+/* Orbit rings */
+@keyframes orbitSpinCw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes orbitSpinCcw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  /* Propriedade `translate` (não `transform`): compõe com a animação de
+     rotate dos keyframes orbitSpin* em vez de ser sobrescrita por ela —
+     com `transform: translate(...)` o anel girava fora do centro. */
+  translate: -50% -50%;
+  /* Anel-base sempre visível (bem tênue) — o gradiente rotativo do ::before
+     vira o "brilho" que corre por cima dele. Sem isso os anéis externos
+     praticamente desaparecem no fundo escuro. */
+  box-shadow: inset 0 0 0 1px rgba(61, 139, 255, 0.12);
+}
+
+.orbit-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(61, 139, 255, 0) 0%,
+    rgba(61, 139, 255, 0.65) 43%,
+    rgba(61, 139, 255, 0) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.orbit-spin-cw {
+  animation: orbitSpinCw linear infinite;
+}
+.orbit-spin-ccw {
+  animation: orbitSpinCcw linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-spin-cw,
+  .orbit-spin-ccw {
+    animation: none;
+  }
+}
+
+@keyframes dashFlow {
+  to { stroke-dashoffset: -24; }
+}
+
+.orbit-line {
+  stroke: rgba(120, 175, 255, 0.65);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 7;
+  animation: dashFlow 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-line {
+    animation: none;
+  }
+}
+
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.link-underline:hover::after {
+  transform: scaleX(1);
+}
+
+.btn-fill-left,
+.btn-fill-right {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+.btn-fill-left::after,
+.btn-fill-right::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #060218;
+  z-index: -2;
+}
+.btn-fill-left::before,
+.btn-fill-right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* Azul secundário da marca — o mesmo tom usado em gradientes e divisores
+     pela página inteira, então o preenchimento sempre "casa" com o resto. */
+  background-color: var(--color-secondary);
+  z-index: -1;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-fill-left::before {
+  transform: translateX(-100%);
+}
+.btn-fill-right::before {
+  transform: translateX(100%);
+}
+.btn-fill-left:hover::before,
+.btn-fill-right:hover::before {
+  transform: translateX(0);
+}
+
