@@ -29,7 +29,7 @@ export default function CTAFooter() {
             </span>
           </div>
           <h2 className="font-heading text-4xl md:text-5xl font-bold text-white mb-8 tracking-tight">
-            Pronto para Engenheirar sua <br />
+            Pronto para Alavancar sua <br />
             <span className="text-accent">Próxima Fase de Crescimento?</span>
           </h2>
           <p className="text-lg text-white/70 mb-12 font-light leading-relaxed max-w-3xl mx-auto">

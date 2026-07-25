@@ -17,7 +17,7 @@ type Service = {
 const SERVICES: Service[] = [
   {
     icon: "storefront",
-    title: "Insight Seller",
+    title: "Gestão de Contas",
     eyebrow: "Excelência Operacional",
     description:
       "O motor central. Gestão operacional de ponta a ponta, otimização logística e estratégias de execução diária para contas de marketplace de alto nível.",
